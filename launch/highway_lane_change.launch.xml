@@ -1,0 +1,30 @@
+<launch>
+  <!-- Standalone launch for development / planning simulation.
+       In a full Autoware stack, declare the node in your planning launch configuration
+       instead (see README). -->
+  <arg name="param_path" default="$(find-pkg-share tum_highway_overtaking)/config/highway_lane_change.param.yaml"/>
+  <arg name="vehicle_info_param_path" default="$(find-pkg-share autoware_vehicle_info_utils)/config/vehicle_info.param.yaml"/>
+
+  <arg name="map_topic" default="/map/vector_map"/>
+  <arg name="route_topic" default="/planning/mission_planning/route"/>
+  <arg name="odometry_topic" default="/localization/kinematic_state"/>
+  <arg name="objects_topic" default="/perception/object_recognition/objects"/>
+  <arg name="operation_mode_topic" default="/system/operation_mode/state"/>
+  <arg name="reroute_availability_topic" default="/planning/scenario_planning/lane_driving/behavior_planning/behavior_path_planner/output/is_reroute_available"/>
+  <arg name="shift_number_topic" default="/planning/mission_planning/manual_lane_change_handler/debug/shift_number"/>
+  <arg name="set_preferred_lane_service" default="/planning/mission_planning/manual_lane_change_handler/set_preferred_lane"/>
+
+  <node pkg="tum_highway_overtaking" exec="tum_highway_overtaking_node" name="highway_lane_change" namespace="/planning" output="screen">
+    <param from="$(var vehicle_info_param_path)"/>
+    <param from="$(var param_path)"/>
+
+    <remap from="~/input/vector_map" to="$(var map_topic)"/>
+    <remap from="~/input/route" to="$(var route_topic)"/>
+    <remap from="~/input/odometry" to="$(var odometry_topic)"/>
+    <remap from="~/input/objects" to="$(var objects_topic)"/>
+    <remap from="~/input/operation_mode_state" to="$(var operation_mode_topic)"/>
+    <remap from="~/input/reroute_availability" to="$(var reroute_availability_topic)"/>
+    <remap from="~/input/shift_number" to="$(var shift_number_topic)"/>
+    <remap from="~/client/set_preferred_lane" to="$(var set_preferred_lane_service)"/>
+  </node>
+</launch>
